@@ -1,0 +1,21 @@
+services:
+  web:
+    build:
+      dockerfile: Dockerfile
+      context: ./web
+    container_name: web
+    volumes:
+      - ./web:/web
+      - /web/node_modules
+    ports:
+      - 3000:3000
+  server:
+    build:
+      dockerfile: Dockerfile
+      context: ./server
+    container_name: server
+    volumes:
+      - ./server:/server
+      - /server/node_modules
+    ports:
+      - 4000:4000
